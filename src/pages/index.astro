@@ -1,0 +1,38 @@
+---
+import { getCollection } from "astro:content";
+import Container from "@components/Container.astro";
+import PageLayout from "@layouts/PageLayout.astro";
+import ArrowCard from "@components/ArrowCard.astro";
+import Link from "@components/Link.astro";
+import { HOME } from "@consts";
+const blog = (await getCollection("blog")).filter(post => !post.data.draft).sort((a,b) => b.data.date.valueOf()-a.data.date.valueOf());
+const projects = (await getCollection("projects")).filter(project => !project.data.draft).sort((a,b) => b.data.date.valueOf()-a.data.date.valueOf());
+---
+<PageLayout title={HOME.TITLE} description={HOME.DESCRIPTION}>
+  <Container>
+    <div class="space-y-14">
+      <section class="space-y-5" aria-labelledby="intro">
+        <h1 id="intro" class="animate text-2xl font-semibold text-black dark:text-white">你好，我是怀民 <span aria-hidden="true">👋</span></h1>
+        <article class="space-y-4">
+          <p class="animate">我在学习嵌入式 Linux 和边缘 AI，喜欢写代码、折腾硬件，也爱记下踩过的坑。</p>
+          <p class="animate">最近在做荔枝派 Nano 智能语音助手，尝试把本地唤醒、云端语音识别和大模型接起来。这里也会整理智能无人配送小车的实践，以及一路上的学习记录。</p>
+        </article>
+        <div class="animate text-sm"><Link href="https://github.com/huaimmmmm" external>在 GitHub 找到我 ↗</Link></div>
+      </section>
+      <section class="animate space-y-5" aria-labelledby="projects">
+        <div class="flex items-center justify-between gap-4">
+          <h2 id="projects" class="font-semibold text-black dark:text-white">项目展示</h2>
+          <Link href="/projects/">全部项目</Link>
+        </div>
+        <ul class="flex flex-col gap-4">{projects.map(project => <li><ArrowCard entry={project}/></li>)}</ul>
+      </section>
+      <section class="animate space-y-5" aria-labelledby="notes">
+        <div class="flex items-center justify-between gap-4">
+          <h2 id="notes" class="font-semibold text-black dark:text-white">学习记录</h2>
+          <Link href="/blog/">全部记录</Link>
+        </div>
+        <ul class="flex flex-col gap-4">{blog.map(post => <li><ArrowCard entry={post}/></li>)}</ul>
+      </section>
+    </div>
+  </Container>
+</PageLayout>
