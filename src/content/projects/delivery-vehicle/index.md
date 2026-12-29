@@ -2,7 +2,7 @@
 title: 智能无人配送小车
 description: 用 GPS 导航驶向目的地，再由 OpenMV 和云台完成目标跟踪与收件人核验。
 date: 2026-12-27
-repoURL: https://github.com/huaimmmmm/Smart-Delivery-Vehicle
+repoURL: https://github.com/huaimmmmm/Smart-Delivery-Robot
 ---
 
 小车开到了指定地点，怎么找到要收件的人？这个项目把一次配送分成两段，先靠 GPS 找到地方，再让相机接手。
