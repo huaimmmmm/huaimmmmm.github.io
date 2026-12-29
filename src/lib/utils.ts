@@ -4,37 +4,3 @@ import { twMerge } from "tailwind-merge";
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
-
-export function formatDate(date: Date) {
-  return Intl.DateTimeFormat("zh-CN", {
-    month: "short",
-    day: "2-digit",
-    year: "numeric"
-  }).format(date);
-}
-
-export function readingTime(html: string) {
-  const textOnly = html.replace(/<[^>]+>/g, "");
-  const chinese = textOnly.match(/[\u3400-\u9fff]/g)?.length ?? 0;
-  const words = textOnly.replace(/[\u3400-\u9fff]/g, " ").trim().split(/\s+/).filter(Boolean).length;
-  return `约 ${Math.max(1, Math.ceil(chinese / 400 + words / 200))} 分钟阅读`;
-}
-
-export function dateRange(startDate: Date, endDate?: Date | string): string {
-  const startMonth = startDate.toLocaleString("default", { month: "short" });
-  const startYear = startDate.getFullYear().toString();
-  let endMonth;
-  let endYear;
-
-  if (endDate) {
-    if (typeof endDate === "string") {
-      endMonth = "";
-      endYear = endDate;
-    } else {
-      endMonth = endDate.toLocaleString("default", { month: "short" });
-      endYear = endDate.getFullYear().toString();
-    }
-  }
-
-  return `${startMonth}${startYear} - ${endMonth}${endYear}`;
-}
