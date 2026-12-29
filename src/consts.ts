@@ -22,3 +22,8 @@ export const PROJECTS: Metadata = {
 export const SOCIALS: Socials = [
   { NAME: "GitHub", HREF: "https://github.com/huaimmmmm" },
 ];
+
+export const PROFILE = {
+  GITHUB_URL: "https://github.com/huaimmmmm",
+  CSDN_URL: "https://blog.csdn.net/shuaib12138?type=blog",
+};

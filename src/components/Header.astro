@@ -1,16 +1,17 @@
 ---
 import Container from "@components/Container.astro";
 import Link from "@components/Link.astro";
-import { SITE } from "@consts";
+import { SITE, PROFILE } from "@consts";
 const path = Astro.url.pathname;
-const links = [{href:"/", label:"首页"}, {href:"/projects/", label:"项目展示"}, {href:"/blog/", label:"学习记录"}];
 ---
 <header>
   <Container>
     <div class="site-navigation flex flex-wrap gap-y-3 justify-between items-center">
       <Link href="/" underline={false}><span class="font-semibold text-black dark:text-white">{SITE.NAME}</span></Link>
       <nav aria-label="主导航" class="flex gap-4 text-sm">
-        {links.map(link => <Link href={link.href} underline={false} aria-current={(link.href === "/" ? path === "/" : path.startsWith(link.href.replace(/\/$/, ""))) ? "page" : undefined}>{link.label}</Link>)}
+        <Link href="/" underline={false} aria-current={path === "/" ? "page" : undefined}>首页</Link>
+        <Link href="/#projects" underline={false}>项目展示</Link>
+        <Link href={PROFILE.CSDN_URL} external underline={false}>学习记录 ↗</Link>
       </nav>
     </div>
   </Container>

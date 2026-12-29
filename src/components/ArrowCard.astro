@@ -6,22 +6,24 @@ type Props = {
 }
 
 const { entry } = Astro.props;
+const isProject = entry.collection === "projects";
+const repoURL = isProject ? entry.data.repoURL : undefined;
+const href = isProject ? repoURL : "/blog/" + entry.slug + "/";
+const Tag = href ? "a" : "div";
 ---
-
-<a href={`/${entry.collection}/${entry.slug}`} class="relative group flex flex-nowrap py-3 px-4 pr-10 rounded-lg border border-black/15 dark:border-white/20 hover:bg-black/5 dark:hover:bg-white/5 hover:text-black dark:hover:text-white transition-colors duration-300 ease-in-out">
+<Tag
+  href={href}
+  target={repoURL ? "_blank" : undefined}
+  rel={repoURL ? "noopener noreferrer" : undefined}
+  class:list={[
+    "relative flex py-4 px-4 rounded-lg border border-black/15 dark:border-white/20",
+    href && "group pr-10 hover:bg-black/5 dark:hover:bg-white/5 transition-colors duration-300",
+  ]}
+>
   <div class="flex flex-col flex-1 min-w-0">
-    <div class="font-semibold text-black dark:text-white">
-      {entry.data.title}
-    </div>
-    <div class="text-sm leading-relaxed mt-1">
-      {entry.data.description}
-    </div>
+    <div class="font-semibold text-black dark:text-white">{entry.data.title}</div>
+    <div class="text-sm leading-relaxed mt-2">{entry.data.description}</div>
+    {isProject && <div class="text-xs mt-3">{repoURL ? "在 GitHub 查看项目 ↗" : "仓库链接待补充"}</div>}
   </div>
-  <svg 
-    xmlns="http://www.w3.org/2000/svg" 
-    viewBox="0 0 24 24"
-    class="absolute top-1/2 right-2 -translate-y-1/2 size-5 stroke-2 fill-none stroke-current">
-    <line x1="5" y1="12" x2="19" y2="12" class="translate-x-3 group-hover:translate-x-0 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-in-out" />
-    <polyline points="12 5 19 12 12 19" class="-translate-x-1 group-hover:translate-x-0 transition-transform duration-300 ease-in-out" />
-  </svg>
-</a>
+  {href && <span aria-hidden="true" class="absolute right-4 top-1/2 -translate-y-1/2">↗</span>}
+</Tag>

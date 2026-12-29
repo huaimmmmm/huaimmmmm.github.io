@@ -4,9 +4,11 @@ import Container from "@components/Container.astro";
 import PageLayout from "@layouts/PageLayout.astro";
 import ArrowCard from "@components/ArrowCard.astro";
 import Link from "@components/Link.astro";
-import { HOME } from "@consts";
-const blog = (await getCollection("blog")).filter(post => !post.data.draft).sort((a,b) => b.data.date.valueOf()-a.data.date.valueOf());
-const projects = (await getCollection("projects")).filter(project => !project.data.draft).sort((a,b) => b.data.date.valueOf()-a.data.date.valueOf());
+import { HOME, PROFILE } from "@consts";
+
+const projects = (await getCollection("projects"))
+  .filter(project => !project.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 <PageLayout title={HOME.TITLE} description={HOME.DESCRIPTION}>
   <Container>
@@ -14,24 +16,24 @@ const projects = (await getCollection("projects")).filter(project => !project.da
       <section class="space-y-5" aria-labelledby="intro">
         <h1 id="intro" class="animate text-2xl font-semibold text-black dark:text-white">你好，我是怀民 <span aria-hidden="true">👋</span></h1>
         <article class="space-y-4">
-          <p class="animate">你好，我是怀民，目前在学习嵌入式 Linux 和边缘 AI。这里用来展示我的项目，也记录学习中的实践与思考。</p>
-          <p class="animate">最近在做荔枝派 Nano 智能语音助手，尝试把本地唤醒、云端语音识别和大模型接起来。这里也会整理智能无人配送小车的实践，以及一路上的学习记录。</p>
+          <p class="animate">目前在学习嵌入式 Linux 和边缘 AI，喜欢通过实际项目理解软硬件如何协作。</p>
+          <p class="animate">最近在做荔枝派 Nano 智能语音助手，也在整理智能无人配送小车的实践。项目代码放在 GitHub，学习笔记更新在 CSDN。</p>
         </article>
-        <div class="animate text-sm"><Link href="https://github.com/huaimmmmm" external>在 GitHub 找到我 ↗</Link></div>
-      </section>
-      <section class="animate space-y-5" aria-labelledby="projects">
-        <div class="flex items-center justify-between gap-4">
-          <h2 id="projects" class="font-semibold text-black dark:text-white">项目展示</h2>
-          <Link href="/projects/">全部项目</Link>
+        <div class="animate flex flex-wrap gap-x-6 gap-y-3 text-sm">
+          <Link href={PROFILE.GITHUB_URL} external>GitHub ↗</Link>
+          <Link href={PROFILE.CSDN_URL} external>学习记录 · CSDN ↗</Link>
         </div>
-        <ul class="flex flex-col gap-4">{projects.map(project => <li><ArrowCard entry={project}/></li>)}</ul>
       </section>
-      <section class="animate space-y-5" aria-labelledby="notes">
-        <div class="flex items-center justify-between gap-4">
-          <h2 id="notes" class="font-semibold text-black dark:text-white">学习记录</h2>
-          <Link href="/blog/">全部记录</Link>
-        </div>
-        <ul class="flex flex-col gap-4">{blog.map(post => <li><ArrowCard entry={post}/></li>)}</ul>
+      <section id="projects" class="animate space-y-5 scroll-mt-32" aria-labelledby="projects-title">
+        <h2 id="projects-title" class="font-semibold text-black dark:text-white">代表项目</h2>
+        <ul class="flex flex-col gap-4">
+          {projects.map(project => <li><ArrowCard entry={project}/></li>)}
+        </ul>
+      </section>
+      <section class="animate space-y-4" aria-labelledby="learning-title">
+        <h2 id="learning-title" class="font-semibold text-black dark:text-white">学习记录</h2>
+        <p class="leading-relaxed">嵌入式开发、Linux 和网络编程中的学习笔记与问题总结，统一记录在 CSDN。</p>
+        <Link href={PROFILE.CSDN_URL} external>前往我的 CSDN 主页 ↗</Link>
       </section>
     </div>
   </Container>
